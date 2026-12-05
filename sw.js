@@ -1,4 +1,4 @@
-const CACHE='cloe-math-v31';
+const CACHE='cloe-math-v32';
 const FILES=['./','./index.html','./manifest.webmanifest'];
 
 self.addEventListener('install',event=>{
