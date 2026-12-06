@@ -30,7 +30,7 @@ button:disabled{opacity:.55;cursor:default}
 .mastery-group{margin:8px 0;border-radius:12px;background:#f7f6fc;padding:2px 10px}.mastery-group summary{cursor:pointer;font-weight:750;font-size:13px;padding:8px 0;color:#413b68}
 @media(max-width:650px),(max-height:620px){body.session-on #hello{display:none}}
 </style></head><body><main class="app">
-<header><div><div class="brand">Cloe Math</div><div class="small muted" id="appVersion">Versione 1.16.1</div></div><div style="display:flex;align-items:center;gap:8px"><button class="secondary small" id="adminOpen" type="button" style="display:none;padding:9px 12px">⚙ Gestione</button><button class="secondary small" id="soundToggle" type="button" aria-label="Suoni" style="padding:9px 12px">🔊</button><div class="pill" id="level">Livello 1 · Inizio</div></div><div class="toolbar" id="cloudToolbar">
+<header><div><div class="brand">Cloe Math</div><div class="small muted" id="appVersion">Versione 1.16.2</div></div><div style="display:flex;align-items:center;gap:8px"><button class="secondary small" id="adminOpen" type="button" style="display:none;padding:9px 12px">⚙ Gestione</button><button class="secondary small" id="soundToggle" type="button" aria-label="Suoni" style="padding:9px 12px">🔊</button><div class="pill" id="level">Livello 1 · Inizio</div></div><div class="toolbar" id="cloudToolbar">
  <span id="cloudMode">Accesso attivo</span>
  <button class="secondary" id="cloudRealMode" type="button">Progressi di Cloe</button>
  <button class="secondary" id="cloudPracticeMode" type="button">Modalità Prova</button>
@@ -75,7 +75,7 @@ body.cloud-parent #dashboard+section{display:block}
 <div id="cloudLogin">
  <section class="login-card">
   <h1>Cloe Math</h1>
-  <p id="loginVersion" style="margin:4px 0 14px;font-size:13px;font-weight:700;color:#5142b8">Versione 1.16.1</p>
+  <p id="loginVersion" style="margin:4px 0 14px;font-size:13px;font-weight:700;color:#5142b8">Versione 1.16.2</p>
   <p>Chi sta usando l'app?</p>
   <form id="cloudLoginForm">
    <select id="cloudProfile" aria-label="Profilo">
@@ -91,7 +91,7 @@ body.cloud-parent #dashboard+section{display:block}
  </section>
 </div>
 
-<div class="footer">Versione 1.16.1 · I progressi sono salvati online nel profilo selezionato.</div>
+<div class="footer">Versione 1.16.2 · I progressi sono salvati online nel profilo selezionato.</div>
 <div class="admin-backdrop hidden" id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><section class="admin-card"><button class="admin-close secondary" id="adminClose" type="button" aria-label="Chiudi">✕</button><h2 id="adminTitle">Amministrazione</h2><p class="muted small">Area riservata al genitore.</p><div id="adminTools"><p>Questa operazione azzera i progressi e lo storico di Cloe salvati online. Non elimina account, profili o dati della Modalità Prova.</p><button class="danger" id="resetData" type="button">Azzera progressi di Cloe</button><p class="muted small">L’operazione non è reversibile.</p></div></section></div>
 </main><script>
 const $=id=>document.getElementById(id), today=new Date().toLocaleDateString('sv-SE');
@@ -152,7 +152,7 @@ function parseItalianNumber(raw){
  if(t==='cento')return 100;const hm=t.match(/^cento\s*(.+)$/);if(hm){const r=parseItalianNumber(hm[1]);if(r!==null&&r>0&&r<100)return 100+r;}
  return null;
 }
-renderSound();$('soundToggle').onclick=()=>{soundOn=!soundOn;localStorage.setItem('cloe-math-sound',soundOn?'on':'off');renderSound();if(soundOn)chime([659,880])};$('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};$('nextMonth').onclick=()=>{let n=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1),now=new Date();if(n<=new Date(now.getFullYear(),now.getMonth(),1)){calendarMonth=n;renderCalendar()}};renderStats();renderHistory();renderCalendar();makeSession();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload()}});navigator.serviceWorker.register('./sw.js?v=38',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});});
+renderSound();$('soundToggle').onclick=()=>{soundOn=!soundOn;localStorage.setItem('cloe-math-sound',soundOn?'on':'off');renderSound();if(soundOn)chime([659,880])};$('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};$('nextMonth').onclick=()=>{let n=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1),now=new Date();if(n<=new Date(now.getFullYear(),now.getMonth(),1)){calendarMonth=n;renderCalendar()}};renderStats();renderHistory();renderCalendar();makeSession();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload()}});navigator.serviceWorker.register('./sw.js?v=39',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});});
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -194,11 +194,12 @@ renderSound();$('soundToggle').onclick=()=>{soundOn=!soundOn;localStorage.setIte
  }
  async function loadReal(){
   const snap=await realRef().get();
-  if(snap.exists){realProgress=normalize(snap.data().progress);data=clone(realProgress)}parentNote=snap.exists&&snap.data().note||null;noteRole=role;if(role==="cloe"&&!noteWatch)noteWatch=realRef().onSnapshot(s=>{parentNote=s.exists&&s.data().note||null;renderNote()},e=>console.error("Note watch failed",e));
+  if(snap.exists){realProgress=normalize(snap.data().progress);data=clone(realProgress)}
   else {
    data=normalize(blank());realProgress=clone(data);
    if(role==="cloe")await realRef().set({progress:realProgress,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),initializedOnline:true});
   }
+  parentNote=snap.exists&&snap.data().note||null;noteRole=role;if(role==="cloe"&&!noteWatch)noteWatch=realRef().onSnapshot(s=>{parentNote=s.exists&&s.data().note||null;renderNote()},e=>console.error("Note watch failed",e));
   sessionKey=role==="cloe"?"cloe-math-session:"+user.uid+":real":null;canRecover=canShop=role==="cloe";mode="real";setParentView(role!=="cloe");setToolbar();refresh();
   if(role==="cloe")makeSession();
  }
