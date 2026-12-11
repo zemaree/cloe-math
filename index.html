@@ -30,13 +30,13 @@ button:disabled{opacity:.55;cursor:default}
 .mastery-group{margin:8px 0;border-radius:12px;background:#f7f6fc;padding:2px 10px}.mastery-group summary{cursor:pointer;font-weight:750;font-size:13px;padding:8px 0;color:#413b68}
 @media(max-width:650px),(max-height:620px){body.session-on #hello{display:none}}
 </style></head><body><main class="app">
-<header><div><div class="brand">Cloe Math</div><div class="small muted" id="appVersion">Versione 1.16.2</div></div><div style="display:flex;align-items:center;gap:8px"><button class="secondary small" id="adminOpen" type="button" style="display:none;padding:9px 12px">⚙ Gestione</button><button class="secondary small" id="soundToggle" type="button" aria-label="Suoni" style="padding:9px 12px">🔊</button><div class="pill" id="level">Livello 1 · Inizio</div></div><div class="toolbar" id="cloudToolbar">
+<header><div><div class="brand">Cloe Math</div><div class="small muted" id="appVersion">Versione 1.17.0</div></div><div style="display:flex;align-items:center;gap:8px"><button class="secondary small" id="adminOpen" type="button" style="display:none;padding:9px 12px">⚙ Gestione</button><button class="secondary small" id="soundToggle" type="button" aria-label="Suoni" style="padding:9px 12px">🔊</button><div class="pill" id="level">Livello 1 · Inizio</div></div><div class="toolbar" id="cloudToolbar">
  <span id="cloudMode">Accesso attivo</span>
  <button class="secondary" id="cloudRealMode" type="button">Progressi di Cloe</button>
  <button class="secondary" id="cloudPracticeMode" type="button">Modalità Prova</button>
  <button class="secondary" id="cloudLogout" type="button">Esci</button>
 </div></header>
-<section class="panel" id="hello"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h2 style="margin:0 0 6px">Ciao Cloe!</h2><span class="pet" id="helloPet" aria-hidden="true"></span></div><p class="muted" style="margin:0 0 18px">Piccoli allenamenti, grandi progressi. Oggi puntiamo alla precisione.</p>
+<section class="panel" id="hello"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h2 style="margin:0 0 6px" id="helloTitle">Ciao Cloe!</h2><span class="pet" id="helloPet" aria-hidden="true"></span></div><p class="muted" style="margin:0 0 18px" id="helloSub">Piccoli allenamenti, grandi progressi. Oggi puntiamo alla precisione.</p>
 <div class="stats"><div class="stat"><strong id="points">0</strong><span>stelle</span></div><div class="stat"><strong id="accuracy">—</strong><span>precisione oggi</span></div><div class="stat"><strong id="streak">0</strong><span>di fila</span></div></div><div class="note hidden" id="noteBox"><b id="noteEmoji">💖</b><div><span class="muted small">Un messaggio per te</span><p id="noteShow"></p></div><button class="secondary" id="noteThanks" type="button">Grazie! 💖</button></div><div class="mission" id="mission"></div></section>
 <section class="panel hidden" id="notePanel"><h2 style="margin-top:0">💌 Messaggio per Cloe</h2><p class="muted small">Cloe lo vede in alto quando apre l'app, finché non tocca “Grazie!”.</p><textarea id="noteText" maxlength="140" placeholder="Brava per ieri! Oggi ce la fai di sicuro."></textarea><div class="note-emo" id="noteEmo"></div><div class="actions"><button class="primary" id="noteSend" type="button">Invia a Cloe</button><button class="secondary" id="noteClear" type="button">Togli messaggio</button></div><p class="muted small" id="noteStatus"></p></section>
 <div class="layout"><section class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><strong id="round">Allenamento · 1 di 10</strong><span class="pill" id="clock">00:00</span><span class="pill" id="combo">Combo ×0</span></div><div class="progress" style="margin-top:12px"><div id="bar"></div></div>
@@ -64,18 +64,18 @@ button:disabled{opacity:.55;cursor:default}
 #cloudLogin .login-note{font-size:12px;line-height:1.5}
 #cloudToolbar{display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-radius:14px;background:#ece9fb}
 #cloudToolbar button{padding:9px 12px;font-size:13px}
-#cloudMode{font-size:12px;color:#5142b8;font-weight:800}
+#cloudMode{font-size:12px;color:#5142b8;font-weight:800;background:#fff;border-radius:999px;padding:6px 10px;white-space:nowrap;flex:none}
 body.cloud-parent .layout .panel:first-child,body.cloud-parent #summary{display:none!important}
 body.cloud-parent #dashboard,body.cloud-parent #dashboard+section{display:block}
 body.cloud-parent #dashboard{margin-top:18px}
 body.cloud-parent .layout .panel:last-child{display:none!important}
 body.cloud-parent #dashboard+section{display:block}
-@media(max-width:650px){.app>header{position:static;flex-wrap:wrap;padding:4px 0}.brand{font-size:22px}#appVersion{display:none}#cloudToolbar{width:100%;flex-wrap:nowrap;overflow-x:auto}#cloudMode{display:none}#cloudToolbar button{padding:7px 10px;font-size:12px;white-space:nowrap}}
+@media(max-width:650px){.app>header{position:static;flex-wrap:wrap;padding:4px 0}.brand{font-size:22px}#appVersion{display:none}#cloudToolbar{width:100%;flex-wrap:nowrap;overflow-x:auto}#cloudToolbar button{padding:7px 10px;font-size:12px;white-space:nowrap}}
 </style>
 <div id="cloudLogin">
  <section class="login-card">
   <h1>Cloe Math</h1>
-  <p id="loginVersion" style="margin:4px 0 14px;font-size:13px;font-weight:700;color:#5142b8">Versione 1.16.2</p>
+  <p id="loginVersion" style="margin:4px 0 14px;font-size:13px;font-weight:700;color:#5142b8">Versione 1.17.0</p>
   <p>Chi sta usando l'app?</p>
   <form id="cloudLoginForm">
    <select id="cloudProfile" aria-label="Profilo">
@@ -91,7 +91,7 @@ body.cloud-parent #dashboard+section{display:block}
  </section>
 </div>
 
-<div class="footer">Versione 1.16.2 · I progressi sono salvati online nel profilo selezionato.</div>
+<div class="footer">Versione 1.17.0 · I progressi sono salvati online nel profilo selezionato.</div>
 <div class="admin-backdrop hidden" id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><section class="admin-card"><button class="admin-close secondary" id="adminClose" type="button" aria-label="Chiudi">✕</button><h2 id="adminTitle">Amministrazione</h2><p class="muted small">Area riservata al genitore.</p><div id="adminTools"><p>Questa operazione azzera i progressi e lo storico di Cloe salvati online. Non elimina account, profili o dati della Modalità Prova.</p><button class="danger" id="resetData" type="button">Azzera progressi di Cloe</button><p class="muted small">L’operazione non è reversibile.</p></div></section></div>
 </main><script>
 const $=id=>document.getElementById(id), today=new Date().toLocaleDateString('sv-SE');
@@ -152,7 +152,7 @@ function parseItalianNumber(raw){
  if(t==='cento')return 100;const hm=t.match(/^cento\s*(.+)$/);if(hm){const r=parseItalianNumber(hm[1]);if(r!==null&&r>0&&r<100)return 100+r;}
  return null;
 }
-renderSound();$('soundToggle').onclick=()=>{soundOn=!soundOn;localStorage.setItem('cloe-math-sound',soundOn?'on':'off');renderSound();if(soundOn)chime([659,880])};$('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};$('nextMonth').onclick=()=>{let n=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1),now=new Date();if(n<=new Date(now.getFullYear(),now.getMonth(),1)){calendarMonth=n;renderCalendar()}};renderStats();renderHistory();renderCalendar();makeSession();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload()}});navigator.serviceWorker.register('./sw.js?v=39',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});});
+renderSound();$('soundToggle').onclick=()=>{soundOn=!soundOn;localStorage.setItem('cloe-math-sound',soundOn?'on':'off');renderSound();if(soundOn)chime([659,880])};$('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};$('nextMonth').onclick=()=>{let n=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1),now=new Date();if(n<=new Date(now.getFullYear(),now.getMonth(),1)){calendarMonth=n;renderCalendar()}};renderStats();renderHistory();renderCalendar();makeSession();if('serviceWorker'in navigator)window.addEventListener('load',()=>{let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload()}});navigator.serviceWorker.register('./sw.js?v=40',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});});
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -184,7 +184,10 @@ renderSound();$('soundToggle').onclick=()=>{soundOn=!soundOn;localStorage.setIte
  function setParentView(on){document.body.classList.toggle("cloud-parent",on);const layout=document.querySelector(".layout");if(layout)layout.style.display=on?"none":"";$("summary").classList.add("hidden");$("dashboard").classList.remove("hidden");}
  function setToolbar(){
   toolbar.style.display="flex";
-  $("cloudMode").textContent=role==="cloe"?"Profilo Cloe":(role==="parent"?"Genitore":"Docente")+" · "+(mode==="real"?"consultazione":"modalità Prova");
+  const who=role==="cloe"?"Cloe":role==="parent"?"Genitore":"Docente",ico=role==="cloe"?"👧":role==="parent"?"👤":"🧑‍🏫";
+  $("cloudMode").textContent=ico+" "+(role==="cloe"?"Profilo Cloe":who+" · "+(mode==="real"?"consultazione":"modalità Prova"));
+  $("helloTitle").textContent=role==="cloe"?"Ciao Cloe!":"Ciao! Sei entrato come "+who;
+  $("helloSub").textContent=role==="cloe"?"Piccoli allenamenti, grandi progressi. Oggi puntiamo alla precisione.":mode==="real"?"Qui vedi i progressi di Cloe. Puoi guardarli senza cambiarli.":"Modalità Prova: allenati quanto vuoi, i progressi di Cloe non cambiano.";
   $("cloudRealMode").style.display=role==="cloe"?"none":"inline-block";
   $("cloudPracticeMode").style.display=role==="cloe"?"none":"inline-block";
   $("cloudRealMode").disabled=mode==="real";
